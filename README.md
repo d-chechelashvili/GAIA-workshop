@@ -8,7 +8,7 @@ Materials for a training on AI-assisted software development with Claude Code, b
 | Folder | What it is |
 |---|---|
 | `check.sh`, `check.ps1` | Checks your machine before anything else and says how to install what's missing. |
-| `workshop/deck/` | The slides of both sessions. Open `workshop/deck/s1.html` or `s2.html` in a browser; they run offline. |
+| `workshop/deck/` | The slides of both sessions and of the follow-up. Open `workshop/deck/s1.html`, `s2.html` or `followup.html` in a browser; they run offline. The follow-up's decision-model demo plays answers recorded from liquid/d1.3-ultra on 2 Dec 2026. Its two cat photos are from Flickr under CC BY 2.0: “Keepin’ Cool” by A.Davey (`media/cat-a.jpg`) and “Lucky drinking” by Muffet (`media/cat-b.jpg`). |
 | `workshop/garden-guard/` | Both workshops, on a small tower-defense game: Claude without and with the game's `/verify` skill, which then proves Claude's own fix, then a new feature built by several agents at once and proven with that skill. Steps in `WORKSHOP.md` (Georgian: `WORKSHOP.ka.md`). |
 | `workshop/cheatsheet.pdf` | A two-page quick reference that follows the training's eight eras: each era's lesson, and the Claude Code commands and prompts that go with it. Its source is `cheatsheet.html`. |
 | `workshop/setup.mjs` | Sets up the game for the workshops: `node GAIA-workshop/workshop/setup.mjs`. |
