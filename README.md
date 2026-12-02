@@ -10,6 +10,7 @@ Materials for a training on AI-assisted software development with Claude Code, b
 | `check.sh`, `check.ps1` | Checks your machine before anything else and says how to install what's missing. |
 | `workshop/deck/` | The slides of both sessions. Open `workshop/deck/s1.html` or `s2.html` in a browser; they run offline. |
 | `workshop/garden-guard/` | Both workshops, on a small tower-defense game: Claude without and with the game's `/verify` skill, which then proves Claude's own fix, then a new feature built by several agents at once and proven with that skill. Steps in `WORKSHOP.md` (Georgian: `WORKSHOP.ka.md`). |
+| `workshop/cheatsheet.pdf` | A two-page quick reference that follows the training's eight eras: each era's lesson, and the Claude Code commands and prompts that go with it. Its source is `cheatsheet.html`. |
 | `workshop/setup.mjs` | Sets up the game for the workshops: `node GAIA-workshop/workshop/setup.mjs`. |
 | `workshop/pick-a-number.sh` | Asks Claude for a number from 1 to 10, 20 times at once, and prints each answer as it arrives. |
 | `workshop/trace-recorder/` | Records exactly what Claude Code sends to the model and what comes back, for the "what does my agent actually send" demo. |

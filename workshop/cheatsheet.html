@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in the SDLC: quick reference</title>
+<style>
+/* The deck's own tokens (deck/assets/deck.css), so the card reads as part of the training. */
+:root {
+  --page: #f9f9f7;
+  --card: #ffffff;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6e6c67;
+  --hair: #e1e0d9;
+  --axis: #c3c2b7;
+  --cc: #2a78d6;
+  --cc-100: #e3eefb;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { background: #ebeae5; }
+body { margin: 0; padding: 24px 12px; color: var(--ink); font: 13px/1.4 var(--sans); -webkit-font-smoothing: antialiased; }
+
+.sheet { background: var(--page); width: 297mm; height: 210mm; margin: 0 auto 24px; padding: 9mm 11mm 8mm; display: flex; flex-direction: column; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+
+.head { margin-bottom: 5mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.head h1 { font-size: 26px; line-height: 1.05; letter-spacing: -0.02em; margin: 0; font-weight: 700; }
+.head h1 span { color: var(--muted); font-weight: 500; }
+.head p { margin: 0; text-align: right; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+/* The training's timeline: eight eras; this session's are blue, the last session's are filled black. */
+.rail { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 5mm 0 4mm; }
+.rail::before { content: ""; position: absolute; left: 6.25%; right: 6.25%; top: 6px; height: 2px; background: var(--axis); }
+.rail div { position: relative; text-align: center; }
+.rail i { display: block; width: 12px; height: 12px; margin: 1px auto 6px; border-radius: 50%; background: var(--page); border: 2px solid var(--axis); }
+.rail b { display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
+.rail small { display: block; font-size: 11px; color: var(--muted); }
+.rail .past i { background: var(--ink); border-color: var(--ink); }
+.rail .past b { color: var(--ink-2); }
+.rail .now i { background: var(--cc); border-color: var(--cc); box-shadow: 0 0 0 4px rgba(42,120,214,.18); }
+.rail .now b { color: var(--ink); }
+
+.eras { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 5mm 7mm; min-height: 0; }
+.era { background: var(--card); border: 1px solid var(--hair); border-radius: 8px; padding: 14px 18px 4px; display: flex; flex-direction: column; min-height: 0; }
+.kicker { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cc); }
+.era h2 { font-size: 20px; line-height: 1.15; letter-spacing: -0.01em; margin: 4px 0 8px; }
+.idea { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 0 8px; padding: 6px 0 6px 12px; border-left: 3px solid var(--cc); font-size: 14px; line-height: 1.35; font-weight: 500; }
+table { width: 100%; flex: 1 1 auto; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); border-collapse: collapse; }
+tbody { display: contents; }
+tr { display: grid; grid-template-columns: 46% minmax(0, 1fr); align-items: center; border-top: 1px solid var(--hair); }
+td { padding: 6px 0; }
+td:first-child { padding-right: 12px; font: 600 12.5px/1.4 var(--mono); color: #222; }
+td:first-child em { font: italic 400 12.5px var(--sans); color: var(--muted); }
+td:last-child { color: var(--ink-2); }
+
+.foot { margin-top: 4mm; display: flex; gap: 10px; align-items: baseline; font-size: 12px; color: var(--ink-2); }
+.foot b { color: var(--ink); }
+.foot code { font: 600 11.5px var(--mono); background: var(--cc-100); padding: 1px 5px; border-radius: 3px; color: var(--ink); }
+
+@media screen and (max-width: 1160px) {
+  body { padding: 0; }
+  .sheet { width: auto; height: auto; margin: 0 0 2px; box-shadow: none; padding: 24px 16px; }
+  .eras { grid-template-rows: none; }
+  .idea { white-space: normal; }
+}
+@media screen and (max-width: 760px) {
+  .head { display: block; }
+  .head p { text-align: left; margin-top: 6px; }
+  .rail b { font-size: 11px; }
+  .rail small { display: none; }
+  .eras { grid-template-columns: minmax(0, 1fr); }
+  table { grid-template-rows: none; }
+  tr { grid-template-columns: minmax(0, 1fr); padding: 6px 0; }
+  td { padding: 0; }
+  .idea { white-space: normal; }
+  .foot { display: block; }
+}
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  html, body { background: var(--page); padding: 0; }
+  .sheet { margin: 0; box-shadow: none; break-after: page; overflow: hidden; }
+  .sheet:last-child { break-after: auto; }
+}
+</style>
+</head>
+<body>
+
+<section class="sheet">
+  <header class="head">
+    <h1>AI in the SDLC</h1>
+    <p>Claude Code quick reference · version 2.1.334, December 2026<br>github.com/d-chechelashvili/GAIA-workshop</p>
+  </header>
+
+
+  <div class="eras">
+    <article class="era">
+      <div class="kicker">Era 1</div>
+      <h2>An LLM is a function</h2>
+      <p class="idea">It works only on what you send it. Better input, better output.</p>
+      <table>
+        <tr><td>/clear</td><td>New task, new chat: all of it is re-sent</td></tr>
+        <tr><td>“Goal, constraints, how to check it”</td><td>Plain intent beats magic templates</td></tr>
+        <tr><td>/usage</td><td>Compare cost per task, not per token</td></tr>
+        <tr><td>Same prompt, run twice</td><td>Different answers: it samples every token</td></tr>
+      </table>
+    </article>
+
+    <article class="era">
+      <div class="kicker">Era 2</div>
+      <h2>Everything is context</h2>
+      <p class="idea">Every token competes for attention. Curate it.</p>
+      <table>
+        <tr><td>/context</td><td>See what fills it, besides your message</td></tr>
+        <tr><td>@FILE</td><td>Hand it the file instead of letting it hunt</td></tr>
+        <tr><td>/compact FOCUS</td><td>Summarise a long chat, keeping FOCUS</td></tr>
+        <tr><td>/btw QUESTION</td><td>A side question, kept out of the history</td></tr>
+      </table>
+    </article>
+
+    <article class="era">
+      <div class="kicker">Era 3</div>
+      <h2>The harness does the work</h2>
+      <p class="idea">The model writes text; the harness acts on it.</p>
+      <table>
+        <tr><td>Shift+Tab</td><td>The gate: ask, accept edits, plan, auto</td></tr>
+        <tr><td>Esc <em>/</em> /rewind</td><td>Stop the loop / go back to an earlier point</td></tr>
+        <tr><td>/model <em>between tasks</em></td><td>Switching mid-chat loses the cache</td></tr>
+        <tr><td>/mcp</td><td>One plug per system: Jira, DBs, browsers</td></tr>
+      </table>
+    </article>
+
+    <article class="era">
+      <div class="kicker">Era 4</div>
+      <h2>The terminal agent</h2>
+      <p class="idea">Give it a way to check its work. Write down only what isn’t obvious.</p>
+      <table>
+        <tr><td>/init <em>then cut it</em></td><td>CLAUDE.md: only what a newcomer misses</td></tr>
+        <tr><td>.claude/skills/<br>NAME/SKILL.md</td><td>Loads only when its description matches</td></tr>
+        <tr><td>“Run the tests after every change”</td><td>Tests tell the loop it’s done</td></tr>
+        <tr><td>/verify</td><td>Prove it by running it, not by reading it</td></tr>
+      </table>
+    </article>
+  </div>
+
+  <div class="foot"><b>Monday moves</b> When it acts weird, run <code>/context</code> · Write a 10-line CLAUDE.md · Turn one weekly task into a skill</div>
+</section>
+
+<section class="sheet">
+
+  <div class="eras">
+    <article class="era">
+      <div class="kicker">Era 5</div>
+      <h2>Making it reliable</h2>
+      <p class="idea">If it must always happen, enforce it. Agree on done first.</p>
+      <table>
+        <tr><td>PreToolUse hook <em>exits</em> 2</td><td>Runs every time, unlike an instruction</td></tr>
+        <tr><td>"deny": ["Read(./.env)"]</td><td>Block files in .claude/settings.json</td></tr>
+        <tr><td>“Grill me, then write the spec”</td><td>What, not how, ending with “Done when”</td></tr>
+        <tr><td>“Write a failing test first”</td><td>The failing test is the done condition</td></tr>
+      </table>
+    </article>
+
+    <article class="era">
+      <div class="kicker">Era 6</div>
+      <h2>Many agents</h2>
+      <p class="idea">Isolate the agents, give every area an owner, break the trifecta.</p>
+      <table>
+        <tr><td>$ claude -w NAME</td><td>One agent per ticket, own worktree</td></tr>
+        <tr><td>$ claude agents</td><td>Every session in one list</td></tr>
+        <tr><td>/code-review</td><td>An AI reviewer first, then a human</td></tr>
+        <tr><td>Data + untrusted input + a way out</td><td>Together they leak: remove one</td></tr>
+      </table>
+    </article>
+
+    <article class="era">
+      <div class="kicker">Era 7</div>
+      <h2>Systems of agents</h2>
+      <p class="idea">Design the system that does the work. Measure cost per task.</p>
+      <table>
+        <tr><td>/goal CONDITION</td><td>One agent, until CONDITION holds</td></tr>
+        <tr><td>ultracode <em>then</em> /workflows</td><td>Many agents: nodes, hand-offs, gates</td></tr>
+        <tr><td>$ claude -p "PROMPT"</td><td>No one at the keyboard: CI, schedules</td></tr>
+        <tr><td>/model <em>and</em> /effort</td><td>Frontier plans, cheaper models execute</td></tr>
+      </table>
+    </article>
+
+    <article class="era">
+      <div class="kicker">Era 8</div>
+      <h2>The bleeding edge</h2>
+      <p class="idea">Review intent and evidence. Layer the gates. You own what you ship.</p>
+      <table>
+        <tr><td>“Make an HTML explainer of this PR”</td><td>Intent, before and after, evidence, risk</td></tr>
+        <tr><td>“Make the tests run in seconds”</td><td>A slow suite makes it guess</td></tr>
+        <tr><td>“Use the app like a real customer”</td><td>Agents try real flows; report what breaks</td></tr>
+        <tr><td>Metrics, error alerts, canaries</td><td>Catch a bad release before users do</td></tr>
+      </table>
+    </article>
+  </div>
+
+  <div class="foot"><b>Every era</b> The tools change every month; the lessons don’t. Type <code>/</code> in Claude Code for today’s commands.</div>
+</section>
+
+</body>
+</html>
